@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Route API requests to simple-api.php
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteRule ^api/(.*)$ simple-api.php [QSA,L]
+
+# Handle other requests
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ simple-api.php [QSA,L] 
